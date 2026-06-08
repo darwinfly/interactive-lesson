@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>互動式英文教案：職場初體驗 — 打招呼與看懂圖表</title>
+  <!-- Google Fonts for rounded, child-friendly, special-ed friendly typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Noto+Sans+TC:wght@300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Global Sound / TTS Controls Header -->
+  <header id="main-header">
+    <div class="header-container">
+      <div class="logo-area" id="logo-dashboard-btn">
+        <span class="logo-icon">🌟</span>
+        <div class="logo-text">
+          <h1>職場初體驗</h1>
+          <p>高職特教班互動英文課</p>
+        </div>
+      </div>
+      
+      <!-- TTS Speed and Volume Controller (IEP Friendly Accessibility) -->
+      <div class="accessibility-controls">
+        <div class="control-item">
+          <label for="tts-speed">🗣️ 語速 (Speed):</label>
+          <select id="tts-speed" title="選擇語意朗讀速度">
+            <option value="0.6">慢速 (0.6x)</option>
+            <option value="0.8" selected>特教推薦 (0.8x)</option>
+            <option value="1.0">正常 (1.0x)</option>
+          </select>
+        </div>
+        <div class="control-item">
+          <label for="tts-volume">🔊 音量 (Volume):</label>
+          <input type="range" id="tts-volume" min="0" max="1" step="0.1" value="0.8" title="調整朗讀音量">
+        </div>
+      </div>
+
+      <!-- Quick Reset Button -->
+      <button id="quick-reset-btn" class="btn btn-secondary btn-sm">🔄 重置所有活動</button>
+    </div>
+  </header>
+
+  <!-- App Main Layout -->
+  <div class="app-layout">
+    
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar-nav">
+      <div class="nav-section-title">第一節課 (45m)</div>
+      <ul>
+        <li>
+          <button class="nav-btn active" id="btn-dashboard" data-target="screen-dashboard">
+            <span class="btn-icon">🏠</span> 首頁大廳
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" id="btn-act11" data-target="screen-act11">
+            <span class="btn-icon">🎵</span> 1.1 律動暖身
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" id="btn-act12" data-target="screen-act12">
+            <span class="btn-icon">🎴</span> 1.2 視覺單字與分類
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" id="btn-act13" data-target="screen-act13">
+            <span class="btn-icon">✏️</span> 1.3 單字連連看
+          </button>
+        </li>
+      </ul>
+
+      <div class="nav-section-title">第二節課 (45m)</div>
+      <ul>
+        <li>
+          <button class="nav-btn" id="btn-act21" data-target="screen-act21">
+            <span class="btn-icon">💬</span> 2.1 語境漫畫閱讀
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" id="btn-act22" data-target="screen-act22">
+            <span class="btn-icon">🎭</span> 2.2 角色扮演識別證
+          </button>
+        </li>
+        <li>
+          <button class="nav-btn" id="btn-act23" data-target="screen-act23">
+            <span class="btn-icon">🎲</span> 2.3 互動賓果 Bingo
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Screens Container -->
+    <main id="main-content">
+      
+      <!-- SCREEN: DASHBOARD -->
+      <section id="screen-dashboard" class="screen-panel active">
+        <div class="welcome-banner">
+          <h2>歡迎來到英文職場初體驗！ 👋</h2>
+          <p>點選下方卡片或左側選單，開始我們有趣的學習旅程吧！本平台為特教教學優化，支援發音與輔助操作。</p>
+        </div>
+
+        <div class="lesson-chapters">
+          <!-- Lesson 1 Card -->
+          <div class="chapter-card">
+            <div class="chapter-header ch1">
+              <h3>第一節課：聽覺暖身與視覺單字</h3>
+              <span class="badge">45 分鐘</span>
+            </div>
+            <div class="chapter-body">
+              <p>以輕快節奏與圖片分類，熟悉高頻率常用單字。</p>
+              <div class="vocab-tags">
+                <span class="tag">Hello</span>
+                <span class="tag">Name</span>
+                <span class="tag">Job</span>
+                <span class="tag">Chart</span>
+              </div>
+              <div class="action-buttons">
+                <button class="btn btn-primary btn-block link-act-btn" data-target="screen-act11">🎵 1.1 律動暖身</button>
+                <button class="btn btn-primary btn-block link-act-btn" data-target="screen-act12">🎴 1.2 單字與分類</button>
+                <button class="btn btn-primary btn-block link-act-btn" data-target="screen-act13">✏️ 1.3 單字連連看</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lesson 2 Card -->
+          <div class="chapter-card">
+            <div class="chapter-header ch2">
+              <h3>第二節課：情境演練與合作任務</h3>
+              <span class="badge">45 分鐘</span>
+            </div>
+            <div class="chapter-body">
+              <p>在真實的職場情境下，與同學一起說說看、玩遊戲！</p>
+              <div class="sentence-tag">
+                目標句型：<strong>Hello, my name is ___.</strong>
+              </div>
+              <div class="action-buttons">
+                <button class="btn btn-success btn-block link-act-btn" data-target="screen-act21">💬 2.1 語境漫畫</button>
+                <button class="btn btn-success btn-block link-act-btn" data-target="screen-act22">🎭 2.2 角色扮演</button>
+                <button class="btn btn-success btn-block link-act-btn" data-target="screen-act23">🎲 2.3 互動賓果</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN: ACTIVITY 1.1 (Rhythm Warmup) -->
+      <section id="screen-act11" class="screen-panel">
+        <div class="section-title-bar">
+          <h2>🎵 單元 1.1: 律動暖身 (Hello Beat!)</h2>
+          <p class="subtitle">跟著節奏拍拍手，一起用英文說哈囉！</p>
+        </div>
+
+        <div class="rhythm-container">
+          <div class="rhythm-left">
+            <div class="lyric-box">
+              <p class="lyric-line" data-time="0">Hello, hello, hello!</p>
+              <p class="lyric-line" data-time="2">Hello, how are you?</p>
+              <p class="lyric-line" data-time="4">Hello, hello, hello!</p>
+              <p class="lyric-line" data-time="6">It is nice to meet you!</p>
+            </div>
+            
+            <div class="audio-player-control">
+              <button id="play-rhythm-btn" class="btn btn-primary btn-lg">▶️ 播放音樂 & 韻文</button>
+              <button id="stop-rhythm-btn" class="btn btn-secondary btn-lg">⏹️ 停止</button>
+            </div>
+          </div>
+
+          <div class="rhythm-right">
+            <!-- Beat visualizer character -->
+            <div class="character-dancer" id="dancer">
+              <div class="character-head">😊</div>
+              <div class="character-body-part">👔</div>
+              <div class="character-hands">👋 🤝</div>
+            </div>
+            <div class="beat-indicator-bar">
+              <div class="beat-dot" id="dot-1"></div>
+              <div class="beat-dot" id="dot-2"></div>
+              <div class="beat-dot" id="dot-3"></div>
+              <div class="beat-dot" id="dot-4"></div>
+            </div>
+            <!-- Dynamic Sound Buttons for special-ed tactile interaction -->
+            <div class="instrument-buttons">
+              <button id="drum-sound-btn" class="instrument-btn">🥁 敲鼓</button>
+              <button id="shaker-sound-btn" class="instrument-btn"> shaker 沙鈴</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN: ACTIVITY 1.2 (Visual Vocabulary Card & Categorization) -->
+      <section id="screen-act12" class="screen-panel">
+        <div class="section-title-bar">
+          <h2>🎴 單元 1.2: 視覺單字學習與分類</h2>
+          <p class="subtitle">點擊卡片聽聽看英文發音，再幫它們分類喔！</p>
+        </div>
+
+        <!-- 3D Flip Card Deck -->
+        <div class="cards-deck">
+          <!-- Card 1: Hello -->
+          <div class="flip-card-container">
+            <div class="flip-card" id="card-hello" tabindex="0">
+              <div class="flip-card-inner">
+                <div class="flip-card-front card-purple">
+                  <span class="vocab-emoji">👋</span>
+                  <h3 class="vocab-word">Hello</h3>
+                  <p class="vocab-phonetic">[həˈlo]</p>
+                  <button class="speak-word-btn" data-word="Hello" title="朗讀單字">🔊 聽發音</button>
+                  <div class="flip-hint">點選翻看中文 🔄</div>
+                </div>
+                <div class="flip-card-back">
+                  <h3>你好</h3>
+                  <p>在職場或日常生活中，第一次見面或打招呼的常用語。</p>
+                  <button class="speak-word-btn" data-word="Hello" title="朗讀單字">🔊 Hello</button>
+                  <div class="flip-hint">點選返回 🔄</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Name -->
+          <div class="flip-card-container">
+            <div class="flip-card" id="card-name" tabindex="0">
+              <div class="flip-card-inner">
+                <div class="flip-card-front card-blue">
+                  <span class="vocab-emoji">📛</span>
+                  <h3 class="vocab-word">Name</h3>
+                  <p class="vocab-phonetic">[neɪm]</p>
+                  <button class="speak-word-btn" data-word="Name" title="朗讀單字">🔊 聽發音</button>
+                  <div class="flip-hint">點選翻看中文 🔄</div>
+                </div>
+                <div class="flip-card-back">
+                  <h3>名字</h3>
+                  <p>介紹自己的時候會說："My name is..."，意思是「我的名字是...」。</p>
+                  <button class="speak-word-btn" data-word="Name" title="朗讀單字">🔊 Name</button>
+                  <div class="flip-hint">點選返回 🔄</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Job -->
+          <div class="flip-card-container">
+            <div class="flip-card" id="card-job" tabindex="0">
+              <div class="flip-card-inner">
+                <div class="flip-card-front card-green">
+                  <span class="vocab-emoji">💼</span>
+                  <h3 class="vocab-word">Job</h3>
+                  <p class="vocab-phonetic">[dʒɑːb]</p>
+                  <button class="speak-word-btn" data-word="Job" title="朗讀單字">🔊 聽發音</button>
+                  <div class="flip-hint">點選翻看中文 🔄</div>
+                </div>
+                <div class="flip-card-back">
+                  <h3>工作</h3>
+                  <p>長大後在社會上服務或賺錢的職業，例如：店員、烘焙師、清潔員。</p>
+                  <button class="speak-word-btn" data-word="Job" title="朗讀單字">🔊 Job</button>
+                  <div class="flip-hint">點選返回 🔄</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Chart -->
+          <div class="flip-card-container">
+            <div class="flip-card" id="card-chart" tabindex="0">
+              <div class="flip-card-inner">
+                <div class="flip-card-front card-orange">
+                  <span class="vocab-emoji">📊</span>
+                  <h3 class="vocab-word">Chart</h3>
+                  <p class="vocab-phonetic">[tʃɑːrt]</p>
+                  <button class="speak-word-btn" data-word="Chart" title="朗讀單字">🔊 聽發音</button>
+                  <div class="flip-hint">點選翻看中文 🔄</div>
+                </div>
+                <div class="flip-card-back">
+                  <h3>圖表</h3>
+                  <p>把數字變成好懂的圓餅圖或長條圖，用來在工作時報告或說明資料。</p>
+                  <button class="speak-word-btn" data-word="Chart" title="朗讀單字">🔊 Chart</button>
+                  <div class="flip-hint">點選返回 🔄</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categorization Game Area (IEP optimization: support drag & drop AND simple click selection) -->
+        <div class="category-game-section">
+          <h3>🧺 單字分類大作戰</h3>
+          <p class="game-instruction">請把上面的 4 個單字放到對應的籃子裡。<strong>（可直接拖曳，或是先點選單字再點選籃子喔！）</strong></p>
+          
+          <div class="sorting-container">
+            <!-- Source items to categorize -->
+            <div class="draggable-items-pool" id="items-pool">
+              <div class="drag-item" draggable="true" data-word="Hello" data-category="greeting" id="drag-hello">👋 Hello</div>
+              <div class="drag-item" draggable="true" data-word="Name" data-category="work" id="drag-name">📛 Name</div>
+              <div class="drag-item" draggable="true" data-word="Job" data-category="work" id="drag-job">💼 Job</div>
+              <div class="drag-item" draggable="true" data-word="Chart" data-category="work" id="drag-chart">📊 Chart</div>
+            </div>
+
+            <!-- Destination Buckets -->
+            <div class="buckets-container">
+              <!-- Bucket 1: Greetings -->
+              <div class="bucket" data-category="greeting" id="bucket-greeting">
+                <div class="bucket-header">👋 打招呼用語</div>
+                <div class="bucket-slots" id="slots-greeting">
+                  <!-- items drop here -->
+                </div>
+              </div>
+
+              <!-- Bucket 2: Work-related -->
+              <div class="bucket" data-category="work" id="bucket-work">
+                <div class="bucket-header">💼 工作與職場相關</div>
+                <div class="bucket-slots" id="slots-work">
+                  <!-- items drop here -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sorting-controls">
+            <button id="check-sorting-btn" class="btn btn-success btn-lg">✔️ 檢查分類</button>
+            <button id="reset-sorting-btn" class="btn btn-secondary btn-lg">🔄 重新挑戰</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN: ACTIVITY 1.3 (Line Matching Game) -->
+      <section id="screen-act13" class="screen-panel">
+        <div class="section-title-bar">
+          <h2>✏️ 單元 1.3: 互動小遊戲 — 單字與圖片連連看</h2>
+          <p class="subtitle">將左側的英文單字，連線到右側正確的圖片。<strong>先點左邊單字，再點右邊圖片！</strong></p>
+        </div>
+
+        <div class="matching-game-wrapper">
+          <!-- The Game Board with HTML5 Canvas overlay for drawing lines -->
+          <div class="matching-board" id="matching-board">
+            <canvas id="matching-canvas"></canvas>
+            
+            <!-- Left Words Column -->
+            <div class="matching-column left-col" id="match-left-col">
+              <button class="match-node match-word" data-match="hello" id="node-w-hello">
+                <span class="node-bullet"></span> Hello (🔊)
+              </button>
+              <button class="match-node match-word" data-match="name" id="node-w-name">
+                <span class="node-bullet"></span> Name (🔊)
+              </button>
+              <button class="match-node match-word" data-match="job" id="node-w-job">
+                <span class="node-bullet"></span> Job (🔊)
+              </button>
+              <button class="match-node match-word" data-match="chart" id="node-w-chart">
+                <span class="node-bullet"></span> Chart (🔊)
+              </button>
+            </div>
+
+            <!-- Right Images Column -->
+            <div class="matching-column right-col" id="match-right-col">
+              <!-- Render customized icons visually -->
+              <button class="match-node match-image" data-match="chart" id="node-i-chart">
+                📊 <span class="image-label">圖表圖片</span>
+                <span class="node-bullet"></span>
+              </button>
+              <button class="match-node match-image" data-match="hello" id="node-i-hello">
+                👋 <span class="image-label">打招呼圖片</span>
+                <span class="node-bullet"></span>
+              </button>
+              <button class="match-node match-image" data-match="job" id="node-i-job">
+                💼 <span class="image-label">工作圖片</span>
+                <span class="node-bullet"></span>
+              </button>
+              <button class="match-node match-image" data-match="name" id="node-i-name">
+                📛 <span class="image-label">識別證圖片</span>
+                <span class="node-bullet"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="matching-controls">
+            <button id="reset-matching-btn" class="btn btn-secondary btn-lg">🔄 重新連線</button>
+            <div id="matching-score" class="score-display">完成度：0 / 4</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN: ACTIVITY 2.1 (Contextual Comic Strip) -->
+      <section id="screen-act21" class="screen-panel">
+        <div class="section-title-bar">
+          <h2>💬 單元 2.1: 句型建構 — 語境漫畫閱讀</h2>
+          <p class="subtitle">看漫畫，學職場自我介紹！點選漫畫中的對白，可以聽英文句子怎麼唸喔！</p>
+        </div>
+
+        <!-- The Comic Strip Board -->
+        <div class="comic-strip-container">
+          
+          <!-- Panel 1 -->
+          <div class="comic-panel">
+            <div class="comic-badge">1. 到達新公司</div>
+            <div class="comic-illustration">
+              <svg viewBox="0 0 100 100" class="comic-svg">
+                <!-- Background office -->
+                <rect x="5" y="5" width="90" height="90" fill="#EBF3FA" rx="5"></rect>
+                <line x1="50" y1="5" x2="50" y2="95" stroke="#B0C4DE" stroke-dasharray="2 2"></line>
+                <rect x="15" y="30" width="15" height="50" fill="#A8DADC" rx="2"></rect>
+                <!-- Characters (Teacher-like receptionist & Student-like Alex) -->
+                <!-- Receptionist -->
+                <circle cx="35" cy="45" r="8" fill="#FAD0C4"></circle>
+                <rect x="25" y="53" width="20" height="35" fill="#457B9D" rx="4"></rect>
+                <!-- Alex -->
+                <circle cx="65" cy="45" r="8" fill="#FFE0B2"></circle>
+                <rect x="55" y="53" width="20" height="35" fill="#E63946" rx="4"></rect>
+              </svg>
+            </div>
+            <!-- Interactive Dialog bubble -->
+            <div class="comic-bubble bubble-left clickable-bubble" data-sentence="Hello, welcome to our office.">
+              <span class="bubble-speaker">接待員：</span>
+              <span class="bubble-text">“Hello, welcome to our office.”</span>
+              <span class="bubble-translation">（你好，歡迎來到我們的辦公室。）</span>
+              <span class="audio-indicator">🔊 點擊播放</span>
+            </div>
+          </div>
+
+          <!-- Panel 2 -->
+          <div class="comic-panel">
+            <div class="comic-badge">2. 主動自我介紹</div>
+            <div class="comic-illustration">
+              <svg viewBox="0 0 100 100" class="comic-svg">
+                <rect x="5" y="5" width="90" height="90" fill="#FFF3CD" rx="5"></rect>
+                <!-- Alex points to himself -->
+                <circle cx="50" cy="40" r="10" fill="#FFE0B2"></circle>
+                <rect x="35" y="50" width="30" height="40" fill="#E63946" rx="5"></rect>
+                <rect x="42" y="60" width="16" height="12" fill="#FFFFFF" rx="1"></rect>
+                <text x="50" y="68" font-size="6" font-family="Fredoka" text-anchor="middle" fill="#333" font-weight="bold">ALEX</text>
+              </svg>
+            </div>
+            <div class="comic-bubble bubble-right clickable-bubble highlight-bubble" data-sentence="Hello, my name is Alex.">
+              <span class="bubble-speaker">艾力克斯 (Alex)：</span>
+              <span class="bubble-text">“<strong>Hello</strong>, my <strong>name</strong> is <strong>Alex</strong>.”</span>
+              <span class="bubble-translation">（你好，我的名字是艾力克斯。）</span>
+              <span class="audio-indicator">🔊 點擊播放</span>
+            </div>
+          </div>
+
+          <!-- Panel 3 -->
+          <div class="comic-panel">
+            <div class="comic-badge">3. 說明工作職稱</div>
+            <div class="comic-illustration">
+              <svg viewBox="0 0 100 100" class="comic-svg">
+                <rect x="5" y="5" width="90" height="90" fill="#E8F8F5" rx="5"></rect>
+                <!-- Alex wearing an apron, holding a clipboard -->
+                <circle cx="50" cy="40" r="10" fill="#FFE0B2"></circle>
+                <rect x="35" y="50" width="30" height="40" fill="#E63946" rx="5"></rect>
+                <!-- Apron -->
+                <path d="M 40 65 L 45 90 L 55 90 L 60 65 Z" fill="#1D3557"></path>
+                <!-- Clipboard -->
+                <rect x="58" y="55" width="14" height="20" fill="#D5DBDB" rx="1"></rect>
+                <rect x="62" y="53" width="6" height="3" fill="#7F8C8D"></rect>
+              </svg>
+            </div>
+            <div class="comic-bubble bubble-right clickable-bubble highlight-bubble" data-sentence="My job is an assistant.">
+              <span class="bubble-speaker">艾力克斯 (Alex)：</span>
+              <span class="bubble-text">“My <strong>job</strong> is an assistant.”</span>
+              <span class="bubble-translation">（我的工作是助理。）</span>
+              <span class="audio-indicator">🔊 點擊播放</span>
+            </div>
+          </div>
+
+          <!-- Panel 4 -->
+          <div class="comic-panel">
+            <div class="comic-badge">4. 展示統計圖表</div>
+            <div class="comic-illustration">
+              <svg viewBox="0 0 100 100" class="comic-svg">
+                <rect x="5" y="5" width="90" height="90" fill="#FDEDEC" rx="5"></rect>
+                <!-- Alex pointing to a big chart -->
+                <circle cx="40" cy="40" r="9" fill="#FFE0B2"></circle>
+                <rect x="28" y="49" width="24" height="40" fill="#E63946" rx="5"></rect>
+                <!-- Chart on stand -->
+                <rect x="58" y="30" width="30" height="25" fill="#FFFFFF" stroke="#333" stroke-width="1.5" rx="1"></rect>
+                <!-- Pie Chart illustration in SVG -->
+                <circle cx="73" cy="42" r="8" fill="#F1C40F"></circle>
+                <path d="M 73 42 L 73 34 A 8 8 0 0 1 81 42 Z" fill="#E74C3C"></path>
+                <line x1="73" y1="55" x2="73" y2="75" stroke="#333" stroke-width="2"></line>
+                <line x1="63" y1="75" x2="83" y2="75" stroke="#333" stroke-width="2"></line>
+              </svg>
+            </div>
+            <div class="comic-bubble bubble-right clickable-bubble highlight-bubble" data-sentence="Look at my chart.">
+              <span class="bubble-speaker">艾力克斯 (Alex)：</span>
+              <span class="bubble-text">“Look at my <strong>chart</strong>.”</span>
+              <span class="bubble-translation">（請看我的圖表。）</span>
+              <span class="audio-indicator">🔊 點擊播放</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SCREEN: ACTIVITY 2.2 (Role Play Badge Generator) -->
+      <section id="screen-act22" class="screen-panel">
+        <div class="section-title-bar">
+          <h2>🎭 單元 2.2: 角色扮演 — 職場識別證生成器</h2>
+          <p class="subtitle">輸入英文名字、選一個工作與圖表道具，做你自己的職場識別證，上台自我介紹吧！</p>
+        </div>
+
+        <div class="roleplay-layout">
+          
+          <!-- Generator form inputs -->
+          <div class="roleplay-form">
+            <h3>📝 職場角色設定</h3>
+            
+            <!-- 1. Name Input -->
+            <div class="form-group">
+              <label for="student-name-input">1. 你的英文名字 (Name):</label>
+              <div class="input-with-presets">
+                <input type="text" id="student-name-input" placeholder="例如: Kevin" maxlength="15" title="請輸入英文名字">
+                <div class="preset-names">
+                  <span class="preset-name-tag">Leo</span>
+                  <span class="preset-name-tag">Amy</span>
+                  <span class="preset-name-tag">Sam</span>
+                  <span class="preset-name-tag">Mina</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Job Selection -->
+            <div class="form-group">
+              <label>2. 選擇你的職場工作 (Job):</label>
+              <div class="radio-presets">
+                <label class="radio-card">
+                  <input type="radio" name="student-job" value="Clerk" checked>
+                  <div class="radio-card-content">
+                    <span class="radio-emoji">🏪</span>
+                    <strong>Clerk 店員</strong>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="student-job" value="Baker">
+                  <div class="radio-card-content">
+                    <span class="radio-emoji">🥖</span>
+                    <strong>Baker 烘焙師</strong>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="student-job" value="Assistant">
+                  <div class="radio-card-content">
+                    <span class="radio-emoji">💼</span>
+                    <strong>Assistant 助理</strong>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- 3. Chart Selection -->
+            <div class="form-group">
+              <label>3. 選擇你的圖表道具 (Chart):</label>
+              <div class="radio-presets">
+                <label class="radio-card">
+                  <input type="radio" name="student-chart" value="Pie Chart" checked>
+                  <div class="radio-card-content">
+                    <span class="radio-emoji">🍕</span>
+                    <strong>Pie Chart (圓餅圖)</strong>
+                  </div>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="student-chart" value="Bar Chart">
+                  <div class="radio-card-content">
+                    <span class="radio-emoji">📊</span>
+                    <strong>Bar Chart (長條圖)</strong>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Generate Button -->
+            <button id="generate-badge-btn" class="btn btn-primary btn-lg btn-block">🖨️ 生成專屬工作識別證</button>
+          </div>
+
+          <!-- Output Badge Showcase -->
+          <div class="roleplay-showcase">
+            <h3>🏷️ 我的職場識別證</h3>
+            
+            <div class="badge-card-element" id="badge-card">
+              <div class="badge-top-clip"></div>
+              <div class="badge-body">
+                <div class="badge-company">🌟 STAR ENTERPRISE</div>
+                <div class="badge-content">
+                  <!-- Photo slot with avatar -->
+                  <div class="badge-photo" id="badge-avatar">👤</div>
+                  
+                  <div class="badge-details">
+                    <div class="badge-row">
+                      <span class="badge-label">NAME</span>
+                      <span class="badge-value" id="badge-val-name">Kevin</span>
+                    </div>
+                    <div class="badge-row">
+                      <span class="badge-label">JOB</span>
+                      <span class="badge-value" id="badge-val-job">Clerk</span>
+                    </div>
+                    <div class="badge-row">
+                      <span class="badge-label">CHART</span>
+                      <span class="badge-value" id="badge-val-chart">Pie Chart</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="badge-footer">
+                  <span class="badge-bar-code">||||| | ||| |||| |</span>
+                  <span class="badge-status">STAFF</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interaction Play buttons -->
+            <div class="presentation-controls">
+              <button id="badge-speak-btn" class="btn btn-success btn-lg">🔊 點我幫你自我介紹 (Speech)</button>
+              <div class="presentation-subtitles" id="badge-speech-subtitles">
+                "Hello, my name is Kevin. My job is a Clerk. Look at my Pie Chart!"
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SCREEN: ACTIVITY 2.3 (Bingo Game) -->
+      <section id="screen-act23" class="screen-panel">
+        <div class="section-title-bar">
+          <h2>🎲 單元 2.3: 綜合評量 — 3x3 賓果挑戰</h2>
+          <p class="subtitle">老師會隨機唸出單字，或是你可以點選「隨機出題」。點選對應的格子，連成一條線就賓果囉！</p>
+        </div>
+
+        <div class="bingo-layout">
+          
+          <!-- Bingo Board grid -->
+          <div class="bingo-board-wrapper">
+            <div class="bingo-grid" id="bingo-grid-board">
+              <!-- JS will inject 3x3 tiles here -->
+            </div>
+            <!-- Win banner overlay -->
+            <div class="bingo-win-overlay" id="bingo-win-screen">
+              <div class="win-content animate-bounce">
+                <span class="win-emoji">🏆</span>
+                <h3>BINGO!! 賓果連線成功</h3>
+                <p>你好棒！順利完成了今天的任務！</p>
+                <button id="bingo-restart-btn" class="btn btn-primary">🔄 再玩一次</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Teacher/Game Controls sidebar -->
+          <div class="bingo-sidebar-controls">
+            <div class="bingo-card-info">
+              <h3>🎮 遊戲控制面板</h3>
+              <p>可以由老師在投影幕上出題，或學生自己練習。</p>
+            </div>
+            
+            <div class="bingo-teacher-actions">
+              <!-- Play current random prompt -->
+              <button id="bingo-random-prompt-btn" class="btn btn-primary btn-lg btn-block">🔊 隨機唸出題目</button>
+              <div id="bingo-current-prompt-box" class="current-prompt-box">
+                <span class="prompt-hint">點選按鈕出題</span>
+                <strong id="bingo-current-prompt-text">---</strong>
+                <button id="bingo-repeat-voice-btn" class="btn btn-secondary btn-sm" disabled>🔊 重聽一次</button>
+              </div>
+            </div>
+
+            <div class="bingo-status-box">
+              <h4>📋 連線統計</h4>
+              <div class="line-count" id="bingo-line-count-display">目前連線：0 條線</div>
+              <button id="bingo-reset-board-btn" class="btn btn-secondary btn-block">🔀 重新洗牌九宮格</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Audio elements helper for sound effects -->
+  <audio id="sound-correct" src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAAA" preload="auto" title="Correct Sound Effect"></audio>
+  <audio id="sound-success" src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAAA" preload="auto" title="Success Sound Effect"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
